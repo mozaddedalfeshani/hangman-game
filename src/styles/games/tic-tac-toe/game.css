@@ -1,0 +1,120 @@
+.tic-tac-toe-container {
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.game-status {
+  margin-bottom: 2rem;
+}
+
+.current-player {
+  color: #374151;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.player-x {
+  color: #ef4444;
+}
+
+.player-o {
+  color: #3b82f6;
+}
+
+.winner-message {
+  color: #059669;
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin: 0;
+  animation: bounce 1s infinite;
+}
+
+.draw-message {
+  color: #f59e0b;
+  font-size: 1.75rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.tic-tac-toe-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 0 auto 2rem;
+  background: #e5e7eb;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tic-tac-toe-cell {
+  aspect-ratio: 1;
+  background: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+.tic-tac-toe-cell:hover:not(:disabled) {
+  background: #f3f4f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tic-tac-toe-cell:disabled {
+  cursor: not-allowed;
+}
+
+.tic-tac-toe-cell.filled {
+  background: #f9fafb;
+}
+
+.tic-tac-toe-cell:nth-child(odd) {
+  color: #ef4444; /* X color */
+}
+
+.tic-tac-toe-cell:nth-child(even) {
+  color: #3b82f6; /* O color */
+}
+
+.reset-button {
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.reset-button:hover {
+  background: #047857;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
