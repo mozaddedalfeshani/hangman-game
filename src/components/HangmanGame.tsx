@@ -147,48 +147,64 @@ export default function HangmanGame() {
 // Hangman Drawing Component
 function HangmanDrawing({ wrongGuesses }: { wrongGuesses: number }) {
   return (
-    <div className="relative w-48 h-64 mx-auto">
-      {/* Base */}
-      <div className="absolute bottom-0 left-12 w-24 h-2 bg-gray-800"></div>
+    <div className="relative w-64 h-80 mx-auto bg-sky-100 rounded-lg p-4 border-2 border-gray-300">
+      {/* Gallows Base */}
+      <div className="absolute bottom-4 left-8 w-32 h-3 bg-amber-800 rounded-sm shadow-md"></div>
       
-      {/* Pole */}
-      <div className="absolute bottom-2 left-16 w-2 h-48 bg-gray-800"></div>
+      {/* Vertical Pole */}
+      <div className="absolute bottom-7 left-12 w-3 h-56 bg-amber-800 rounded-sm shadow-md"></div>
       
-      {/* Top beam */}
-      <div className="absolute top-2 left-16 w-20 h-2 bg-gray-800"></div>
+      {/* Top Horizontal Beam */}
+      <div className="absolute top-4 left-12 w-24 h-3 bg-amber-800 rounded-sm shadow-md"></div>
       
-      {/* Noose */}
-      <div className="absolute top-4 left-32 w-2 h-8 bg-gray-800"></div>
+      {/* Noose Support */}
+      <div className="absolute top-7 left-32 w-2 h-10 bg-amber-700 rounded-sm"></div>
 
       {/* Head */}
       {wrongGuesses >= 1 && (
-        <div className="absolute top-12 left-28 w-8 h-8 border-4 border-gray-800 rounded-full bg-white"></div>
+        <div className="absolute top-16 left-28 w-10 h-10 border-4 border-gray-900 rounded-full bg-pink-100 shadow-lg">
+          {/* Face */}
+          <div className="absolute top-2 left-2 w-1 h-1 bg-gray-900 rounded-full"></div>
+          <div className="absolute top-2 right-2 w-1 h-1 bg-gray-900 rounded-full"></div>
+          <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-2 h-1 border-b-2 border-gray-900 rounded-full"></div>
+        </div>
       )}
 
       {/* Body */}
       {wrongGuesses >= 2 && (
-        <div className="absolute top-20 left-32 w-2 h-16 bg-gray-800"></div>
+        <div className="absolute top-24 left-32 w-2 h-20 bg-gray-900 rounded-sm shadow-md"></div>
       )}
 
-      {/* Left arm */}
+      {/* Left Arm */}
       {wrongGuesses >= 3 && (
-        <div className="absolute top-24 left-24 w-8 h-2 bg-gray-800 transform -rotate-45 origin-right"></div>
+        <div className="absolute top-28 left-24 w-10 h-2 bg-gray-900 rounded-sm shadow-md transform -rotate-12 origin-right"></div>
       )}
 
-      {/* Right arm */}
+      {/* Right Arm */}
       {wrongGuesses >= 4 && (
-        <div className="absolute top-24 left-32 w-8 h-2 bg-gray-800 transform rotate-45 origin-left"></div>
+        <div className="absolute top-28 left-34 w-10 h-2 bg-gray-900 rounded-sm shadow-md transform rotate-12 origin-left"></div>
       )}
 
-      {/* Left leg */}
+      {/* Left Leg */}
       {wrongGuesses >= 5 && (
-        <div className="absolute top-32 left-24 w-8 h-2 bg-gray-800 transform rotate-45 origin-right"></div>
+        <div className="absolute top-40 left-24 w-10 h-2 bg-gray-900 rounded-sm shadow-md transform rotate-12 origin-right"></div>
       )}
 
-      {/* Right leg */}
+      {/* Right Leg - Game Over */}
       {wrongGuesses >= 6 && (
-        <div className="absolute top-32 left-32 w-8 h-2 bg-gray-800 transform -rotate-45 origin-left"></div>
+        <div className="absolute top-40 left-34 w-10 h-2 bg-gray-900 rounded-sm shadow-md transform -rotate-12 origin-left"></div>
       )}
+
+      {/* Death X Eyes when game over */}
+      {wrongGuesses >= 6 && (
+        <>
+          <div className="absolute top-18 left-29 w-2 h-2 text-red-600 font-bold text-lg">×</div>
+          <div className="absolute top-18 left-35 w-2 h-2 text-red-600 font-bold text-lg">×</div>
+        </>
+      )}
+
+      {/* Gallows Support Beam */}
+      <div className="absolute top-16 left-12 w-2 h-8 bg-amber-700 rounded-sm transform rotate-45 origin-bottom"></div>
     </div>
   )
 }
