@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import '../../../styles/games/memory-game/game.css'
 
 interface Card {
   id: number

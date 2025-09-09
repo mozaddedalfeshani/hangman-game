@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import '../../../styles/games/snake-game/game.css'
 
 interface Position {
   x: number

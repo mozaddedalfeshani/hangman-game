@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import '../../../styles/games/number-guessing/game.css'
 
 export default function NumberGuessing() {
   const [targetNumber, setTargetNumber] = useState<number>(0)

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import '../../../styles/games/tic-tac-toe/game.css'
 
 type Player = 'X' | 'O' | null
 type Board = Player[]
