@@ -1,69 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Tic Tac Toe Game Styles */
-.tic-tac-toe-container {
+/* Basic Game Styles - No Colors, Just Layout */
+.tic-tac-toe-container,
+.memory-game-container,
+.snake-game-container,
+.math-quiz-container,
+.word-builder-container,
+.number-guessing-container {
   text-align: center;
-  max-width: 400px;
+  max-width: 600px;
   margin: 0 auto;
+  padding: 1rem;
 }
 
-.game-status {
+.game-status,
+.game-header {
   margin-bottom: 2rem;
 }
 
-.current-player {
-  color: #374151;
+.current-player,
+.winner-message,
+.draw-message,
+.game-title {
   font-size: 1.5rem;
   font-weight: bold;
-  margin: 0;
-}
-
-.player-x {
-  color: #ef4444;
-}
-
-.player-o {
-  color: #3b82f6;
-}
-
-.winner-message {
-  color: #059669;
-  font-size: 1.75rem;
-  font-weight: bold;
-  margin: 0;
-  animation: bounce 1s infinite;
-}
-
-.draw-message {
-  color: #f59e0b;
-  font-size: 1.75rem;
-  font-weight: bold;
-  margin: 0;
+  margin: 1rem 0;
 }
 
 .tic-tac-toe-board {
@@ -72,127 +37,23 @@ body {
   gap: 8px;
   max-width: 300px;
   margin: 0 auto 2rem;
-  background: #e5e7eb;
   padding: 8px;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .tic-tac-toe-cell {
   aspect-ratio: 1;
-  background: white;
-  border: none;
-  border-radius: 8px;
+  border: 2px solid;
   font-size: 2.5rem;
   font-weight: bold;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 80px;
 }
 
-.tic-tac-toe-cell:hover:not(:disabled) {
-  background: #f3f4f6;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
 .tic-tac-toe-cell:disabled {
   cursor: not-allowed;
-}
-
-.tic-tac-toe-cell.filled {
-  background: #f9fafb;
-}
-
-.tic-tac-toe-cell:nth-child(odd) {
-  color: #ef4444; /* X color */
-}
-
-.tic-tac-toe-cell:nth-child(even) {
-  color: #3b82f6; /* O color */
-}
-
-.reset-button {
-  background: #059669;
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.reset-button:hover {
-  background: #047857;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Memory Game Styles */
-.memory-game-container {
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.game-header {
-  margin-bottom: 2rem;
-}
-
-.game-stats {
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
-  margin-bottom: 1rem;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.stat-label {
-  font-size: 0.9rem;
-  color: #6b7280;
-  font-weight: 500;
-}
-
-.stat-value {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: #374151;
-  background: #f3f4f6;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  min-width: 3rem;
-}
-
-.win-message {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  padding: 1.5rem;
-  border-radius: 12px;
-  margin: 1rem 0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.win-message h2 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.5rem;
-}
-
-.win-message p {
-  margin: 0;
-  opacity: 0.9;
 }
 
 .memory-cards-grid {
@@ -207,9 +68,8 @@ body {
   aspect-ratio: 1;
   position: relative;
   cursor: pointer;
-  perspective: 1000px;
-  border-radius: 12px;
   min-height: 80px;
+  border: 1px solid;
 }
 
 .memory-card.matched {
@@ -221,25 +81,19 @@ body {
   position: absolute;
   width: 100%;
   height: 100%;
-  backface-visibility: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
   font-size: 2rem;
   font-weight: bold;
-  transition: transform 0.6s ease;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid;
 }
 
 .card-front {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
   transform: rotateY(0deg);
 }
 
 .card-back {
-  background: linear-gradient(135deg, #ffecd2, #fcb69f);
   transform: rotateY(180deg);
   font-size: 2.5rem;
 }
@@ -252,158 +106,135 @@ body {
   transform: rotateY(0deg);
 }
 
-.memory-card.matched .card-front,
-.memory-card.matched .card-back {
-  background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
-  transform: rotateY(0deg);
-}
-
-.memory-card.matched .card-front {
-  transform: rotateY(-180deg);
-}
-
-.memory-card:hover:not(.flipped):not(.matched) {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.1);
-}
-
-.new-game-button {
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
-  border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.new-game-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Number Guessing Game Styles */
-.number-guessing-container {
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 1px;
+  border: 2px solid;
+  margin: 0 auto 2rem;
   max-width: 500px;
-  margin: 0 auto;
+  aspect-ratio: 1;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  border: 1px solid;
+  padding: 1rem;
   text-align: center;
 }
 
-.game-title {
-  color: #374151;
-  font-size: 2rem;
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.25rem;
   font-weight: bold;
-  margin: 0 0 1rem 0;
 }
 
-.game-description {
-  color: #6b7280;
+.learning-info {
+  text-align: left;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid;
+  margin-bottom: 1rem;
+}
+
+.learning-info ul {
+  font-size: 0.9rem;
+}
+
+.start-button,
+.reset-button,
+.submit-button,
+.guess-button,
+.control-button,
+.new-game-button,
+.hint-button,
+.skip-button {
+  border: 1px solid;
+  padding: 0.75rem 1.5rem;
   font-size: 1rem;
-  line-height: 1.5;
-  margin: 0;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 0.25rem;
 }
 
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+.start-button {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
 }
 
-.stat-value.danger {
-  color: #ef4444;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+.question-display,
+.word-display,
+.text-display {
+  border: 2px solid;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.answer-input,
+.guess-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid;
+  font-size: 1.2rem;
+  text-align: center;
+  width: 150px;
+  margin: 0.5rem;
+}
+
+.answer-input:focus,
+.guess-input:focus {
+  outline: 2px solid;
+}
+
+.answer-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .feedback-message {
   padding: 1rem;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  font-size: 1.1rem;
-  font-weight: 500;
-  min-height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.feedback-message.playing {
-  background: #dbeafe;
-  color: #1e40af;
-  border: 2px solid #93c5fd;
-}
-
-.feedback-message.won {
-  background: #d1fae5;
-  color: #065f46;
-  border: 2px solid #6ee7b7;
-  animation: celebration 2s ease-in-out;
-}
-
-.feedback-message.lost {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 2px solid #fca5a5;
-}
-
-.guess-form {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  justify-content: center;
-}
-
-.guess-input {
-  padding: 0.75rem 1rem;
-  border: 2px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  text-align: center;
-  width: 150px;
-  transition: all 0.2s ease;
-}
-
-.guess-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.guess-button {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.guess-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.guess-history {
-  background: #f9fafb;
-  border-radius: 12px;
-  padding: 1.5rem;
-  border: 2px solid #e5e7eb;
-}
-
-.guess-history h3 {
-  color: #374151;
   font-size: 1.2rem;
-  margin: 0 0 1rem 0;
+  font-weight: 600;
+  margin: 1rem 0;
+  border: 2px solid;
 }
 
+.results {
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid;
+  margin: 1rem 0;
+}
+
+.results p {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.history-section,
+.guess-history {
+  padding: 1.5rem;
+  border: 2px solid;
+  margin: 1rem 0;
+}
+
+.history-grid,
 .history-list {
   display: flex;
   flex-direction: column;
@@ -417,156 +248,70 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem;
-  background: white;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid;
+  font-size: 0.9rem;
 }
 
 .history-guess {
   font-weight: bold;
-  color: #374151;
   font-size: 1.1rem;
   min-width: 3rem;
 }
 
 .history-feedback {
-  color: #6b7280;
   font-size: 0.9rem;
   text-align: right;
   flex: 1;
   margin-left: 1rem;
 }
 
-/* Snake Game Styles */
-.snake-game-container {
-  max-width: 600px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.game-board {
-  display: grid;
-  grid-template-columns: repeat(20, 1fr);
-  gap: 1px;
-  background: #374151;
-  border: 3px solid #374151;
-  border-radius: 8px;
-  margin: 0 auto 2rem;
-  max-width: 500px;
-  aspect-ratio: 1;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-}
-
-.cell {
-  background: #f3f4f6;
-  aspect-ratio: 1;
-  transition: all 0.1s ease;
-}
-
-.cell.snake {
-  background: #10b981;
-  border-radius: 2px;
-}
-
-.cell.snake-head {
-  background: #059669;
-  position: relative;
-}
-
-.cell.snake-head::after {
-  content: '👁️';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.6rem;
-}
-
-.cell.food {
-  background: #ef4444;
-  border-radius: 50%;
-  position: relative;
-  animation: pulse 1s infinite;
-}
-
-.cell.food::after {
-  content: '🍎';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.7rem;
-}
-
-.game-controls {
-  margin-bottom: 2rem;
-}
-
-.control-button {
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1rem;
+.user-answer {
   font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin: 0 0.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.control-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+.guessed-letters {
+  border: 2px solid;
+  padding: 1rem;
+  margin: 1rem 0;
 }
 
-.control-button.start {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
+.result-message {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border: 2px solid;
 }
 
-.control-button.pause {
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: white;
-}
-
-.control-button.restart {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  color: white;
-}
-
-.control-button.reset {
-  background: linear-gradient(135deg, #6b7280, #4b5563);
-  color: white;
+.word-info {
+  text-align: center;
+  padding: 1rem;
+  border: 1px solid;
+  margin: 1rem 0;
 }
 
 .game-over {
-  background: #fee2e2;
-  border: 2px solid #fca5a5;
-  border-radius: 12px;
+  border: 2px solid;
   padding: 1.5rem;
   margin-bottom: 1rem;
 }
 
 .game-over h3 {
-  color: #991b1b;
   margin: 0 0 0.5rem 0;
   font-size: 1.5rem;
 }
 
 .game-over p {
-  color: #7f1d1d;
   margin: 0 0 1rem 0;
   font-size: 1.1rem;
   font-weight: 600;
 }
 
 .instructions {
-  background: #f9fafb;
-  border: 2px solid #e5e7eb;
-  border-radius: 8px;
+  border: 2px solid;
   padding: 1rem;
-  color: #6b7280;
   font-size: 0.9rem;
+  margin: 1rem 0;
 }
 
 .instructions p {
@@ -574,66 +319,32 @@ body {
 }
 
 .instructions strong {
-  color: #374151;
+  font-weight: bold;
 }
 
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-10px);
-  }
-  60% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-@keyframes celebration {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-@media (max-width: 480px) {
-  .memory-cards-grid {
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 0.5rem;
-    padding: 0.5rem;
   }
   
-  .card-front,
-  .card-back {
-    font-size: 1.5rem;
-  }
-  
-  .card-back {
-    font-size: 2rem;
-  }
-  
-  .game-stats {
-    gap: 1rem;
-  }
-  
-  .guess-form {
-    flex-direction: column;
-    align-items: center;
-  }
-  
+  .answer-input,
   .guess-input {
-    width: 100%;
-    max-width: 200px;
+    width: 120px;
+    font-size: 1rem;
+  }
+  
+  .question-display,
+  .word-display,
+  .text-display {
+    padding: 1rem;
+  }
+  
+  .start-button,
+  .reset-button,
+  .submit-button {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
   }
   
   .history-item {
@@ -651,227 +362,17 @@ body {
     max-width: 350px;
   }
   
-  .control-button {
-    font-size: 0.9rem;
-    padding: 0.5rem 1rem;
-    margin: 0.25rem;
-  }
-  
-  .cell.snake-head::after,
-  .cell.food::after {
-    font-size: 0.4rem;
-  }
-}
-
-/* Math Quiz Game Styles */
-.math-quiz-container {
-  text-align: center;
-}
-
-.stats-grid {
-  margin-bottom: 1.5rem;
-}
-
-.stat-card {
-  background: white;
-  padding: 1rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  text-align: center;
-}
-
-.stat-label {
-  font-size: 0.8rem;
-  color: #6b7280;
-  font-weight: 500;
-  margin-bottom: 0.25rem;
-}
-
-.stat-value {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: #374151;
-}
-
-.learning-info {
-  text-align: left;
-  max-width: 400px;
-  margin: 0 auto;
-}
-
-.learning-info ul {
-  color: #4b5563;
-  font-size: 0.9rem;
-}
-
-.start-button {
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.start-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.reset-button {
-  background: linear-gradient(135deg, #6b7280, #4b5563);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.reset-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.question-display {
-  border: 3px solid #e5e7eb;
-  background: linear-gradient(135deg, #f8fafc, #f1f5f9);
-}
-
-.answer-input {
-  padding: 0.75rem 1rem;
-  border: 2px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 1.2rem;
-  text-align: center;
-  width: 150px;
-  transition: all 0.2s ease;
-}
-
-.answer-input:focus {
-  outline: none;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
-}
-
-.answer-input:disabled {
-  background: #f3f4f6;
-  cursor: not-allowed;
-}
-
-.submit-button {
-  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-  color: white;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.submit-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-}
-
-.submit-button:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.feedback-message {
-  padding: 1rem;
-  border-radius: 8px;
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-top: 1rem;
-}
-
-.feedback-message.success {
-  background: #d1fae5;
-  color: #065f46;
-  border: 2px solid #6ee7b7;
-}
-
-.feedback-message.error {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 2px solid #fca5a5;
-}
-
-.results {
-  text-align: center;
-}
-
-.results p {
-  margin: 0.5rem 0;
-  font-size: 1.1rem;
-  color: #374151;
-}
-
-.history-section {
-  background: #f9fafb;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 2px solid #e5e7eb;
-}
-
-.history-grid {
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.history-item.correct {
-  background: #d1fae5;
-  border: 1px solid #6ee7b7;
-}
-
-.history-item.incorrect {
-  background: #fee2e2;
-  border: 1px solid #fca5a5;
-}
-
-.user-answer {
-  font-weight: 600;
-}
-
-@media (max-width: 768px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .memory-cards-grid {
     gap: 0.5rem;
+    padding: 0.5rem;
   }
   
-  .answer-input {
-    width: 120px;
-    font-size: 1rem;
+  .card-front,
+  .card-back {
+    font-size: 1.5rem;
   }
   
-  .question-display {
-    padding: 1rem;
-  }
-  
-  .question-display .text-4xl {
+  .card-back {
     font-size: 2rem;
   }
 }

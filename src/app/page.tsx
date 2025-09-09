@@ -80,18 +80,18 @@ const games = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+    <main className="min-h-screen p-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-gray-800 mb-4">
+          <h1 className="text-5xl font-bold mb-4">
             🎓 Learning Game Center
           </h1>
-          <p className="text-xl text-gray-600 mb-6">
+          <p className="text-xl mb-6">
             খেলার মাধ্যমে শিখুন এবং দক্ষতা বৃদ্ধি করুন!
           </p>
-          <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 rounded-lg max-w-2xl mx-auto">
+          <div className="border-2 p-4 max-w-2xl mx-auto">
             <h2 className="text-lg font-semibold mb-2">🎯 শিক্ষামূলক গেমস</h2>
-            <p className="text-sm opacity-90">
+            <p className="text-sm">
               প্রতিটি গেম আপনার বিভিন্ন দক্ষতা উন্নত করার জন্য ডিজাইন করা হয়েছে
             </p>
           </div>
@@ -99,9 +99,9 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {games.map((game) => (
-            <div key={game.id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 border-2 border-transparent hover:border-blue-200">
+            <div key={game.id} className="border-2 p-6">
               {/* Header Section */}
-              <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6">
+              <div className="border-b-2 pb-4 mb-4">
                 <div className="flex items-center mb-4">
                   <div className="text-4xl mr-4">
                     {game.emoji}
@@ -110,13 +110,13 @@ export default function Home() {
                     <h3 className="text-2xl font-bold mb-1">
                       {game.title}
                     </h3>
-                    <p className="text-blue-100 text-sm">
+                    <p className="text-sm">
                       {game.description}
                     </p>
                   </div>
                 </div>
                 
-                <div className="bg-white/20 rounded-lg p-3">
+                <div className="border p-3">
                   <div className="flex items-center text-sm">
                     <span className="font-semibold mr-2">📊 Level:</span>
                     <span>{game.skillLevel}</span>
@@ -125,14 +125,14 @@ export default function Home() {
               </div>
 
               {/* Learning Objectives */}
-              <div className="p-6">
-                <h4 className="font-bold text-gray-800 mb-3 flex items-center">
+              <div>
+                <h4 className="font-bold mb-3 flex items-center">
                   🎯 আপনি যা শিখবেন:
                 </h4>
                 <ul className="space-y-2 mb-6">
                   {game.learningObjectives.map((objective, index) => (
-                    <li key={index} className="flex items-center text-sm text-gray-700">
-                      <div className="w-2 h-2 bg-green-500 rounded-full mr-3 flex-shrink-0"></div>
+                    <li key={index} className="flex items-center text-sm">
+                      <div className="w-2 h-2 border rounded-full mr-3 flex-shrink-0"></div>
                       {objective}
                     </li>
                   ))}
@@ -143,7 +143,7 @@ export default function Home() {
                   href={game.path}
                   className="block w-full"
                 >
-                  <div className="bg-gradient-to-r from-green-500 to-blue-500 text-white text-center py-3 px-4 rounded-lg font-semibold hover:from-green-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                  <div className="border-2 text-center py-3 px-4 font-semibold">
                     🚀 শেখা শুরু করুন
                   </div>
                 </Link>
@@ -153,7 +153,7 @@ export default function Home() {
         </div>
 
         <div className="text-center mt-12">
-          <p className="text-gray-500 text-sm">
+          <p className="text-sm">
             Made with ❤️ by Murad
           </p>
         </div>
