@@ -2,6 +2,21 @@ import Link from 'next/link'
 
 const games = [
   {
+    id: 'hangman',
+    title: 'Hangman Game',
+    description: 'Guess the word "bangladesh" letter by letter',
+    emoji: '🎯',
+    path: '/games/hangman',
+    isLearning: true,
+    learningObjectives: [
+      'ইংরেজি বর্ণমালা অনুশীলন',
+      'শব্দ গঠনের ধারণা',
+      'অনুমান করার দক্ষতা',
+      'ধৈর্য ও মনোযোগ বৃদ্ধি'
+    ],
+    skillLevel: 'সহজ থেকে মাধ্যম'
+  },
+  {
     id: 'math-quiz',
     title: 'Math Quiz Game',
     description: 'Progressive math learning with levels - Easy to Hard',

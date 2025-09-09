@@ -261,7 +261,7 @@ export default function MathQuizGame() {
         <div className="text-center">
           <div className="mb-6">
             <h3 className="text-xl font-semibold mb-4">গণিত শিখুন মজার সাথে!</h3>
-            <div className="learning-info bg-blue-50 p-4 rounded-lg mb-4">
+            <div className="learning-info border-2 p-4 mb-4">
               <h4 className="font-semibold mb-2">🎯 শেখার লক্ষ্য:</h4>
               <ul className="text-left space-y-1">
                 <li>• সহজ থেকে কঠিন গণিত সমাধান</li>
@@ -269,6 +269,25 @@ export default function MathQuizGame() {
                 <li>• ধারাবাহিক অনুশীলনের মাধ্যমে উন্নতি</li>
                 <li>• বিভিন্ন level unlock করুন</li>
               </ul>
+            </div>
+            
+            {/* Sample Q&A Preview */}
+            <div className="border-2 p-4 mb-4">
+              <h4 className="font-semibold mb-3">📝 প্রশ্ন ও উত্তরের নমুনা:</h4>
+              <div className="space-y-3 text-left">
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: ৫ + ৩ = ?</div>
+                  <div>উত্তর: ৮</div>
+                </div>
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: ১২ × ৪ = ?</div>
+                  <div>উত্তর: ৪৮</div>
+                </div>
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: ১০০ ÷ ৫ = ?</div>
+                  <div>উত্তর: ২০</div>
+                </div>
+              </div>
             </div>
           </div>
           <button onClick={startGame} className="start-button">
@@ -282,29 +301,47 @@ export default function MathQuizGame() {
         </div>
       ) : currentQuestion && isGameActive ? (
         <div className="question-section text-center">
-          <div className="question-display mb-6 p-6 bg-white rounded-xl shadow-lg">
-            <div className="text-4xl font-bold mb-4 text-gray-800">
-              {currentQuestion.num1} {currentQuestion.operation} {currentQuestion.num2} = ?
+          <div className="question-display mb-6 p-6 border-2">
+            {/* Question Format */}
+            <div className="mb-4">
+              <div className="text-lg font-semibold mb-2">📝 প্রশ্ন:</div>
+              <div className="text-4xl font-bold mb-4">
+                {currentQuestion.num1} {currentQuestion.operation} {currentQuestion.num2} = ?
+              </div>
             </div>
             
-            <input
-              type="number"
-              value={userAnswer}
-              onChange={(e) => setUserAnswer(e.target.value)}
-              onKeyPress={handleKeyPress}
-              className="answer-input"
-              placeholder="আপনার উত্তর..."
-              autoFocus
-              disabled={!!feedback}
-            />
-            
-            <button 
-              onClick={submitAnswer} 
-              className="submit-button ml-4"
-              disabled={!userAnswer || !!feedback}
-            >
-              Submit
-            </button>
+            {/* Answer Section */}
+            <div className="mb-4">
+              <div className="text-lg font-semibold mb-2">✍️ আপনার উত্তর:</div>
+              <input
+                type="number"
+                value={userAnswer}
+                onChange={(e) => setUserAnswer(e.target.value)}
+                onKeyPress={handleKeyPress}
+                className="answer-input"
+                placeholder="উত্তর লিখুন..."
+                autoFocus
+                disabled={!!feedback}
+              />
+              
+              <button 
+                onClick={submitAnswer} 
+                className="submit-button ml-4"
+                disabled={!userAnswer || !!feedback}
+              >
+                Submit
+              </button>
+            </div>
+
+            {/* Show correct answer when feedback is given */}
+            {feedback && (
+              <div className="border-t-2 pt-4 mt-4">
+                <div className="text-lg font-semibold mb-2">✅ সঠিক উত্তর:</div>
+                <div className="text-3xl font-bold">
+                  {currentQuestion.num1} {currentQuestion.operation} {currentQuestion.num2} = {currentQuestion.answer}
+                </div>
+              </div>
+            )}
           </div>
 
           {feedback && (

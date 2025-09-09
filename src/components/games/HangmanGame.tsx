@@ -70,44 +70,64 @@ export default function HangmanGame() {
         <HangmanDrawing wrongGuesses={wrongGuesses} />
       </div>
 
-      {/* Word Display */}
-      <div className="mb-6">
-        <p className="text-2xl font-mono font-bold tracking-wider text-gray-800">
-          {displayWord()}
-        </p>
-      </div>
-
-      {/* Input Form */}
-      {gameStatus === 'playing' && (
-        <form onSubmit={handleSubmit} className="mb-6">
-          <div className="flex gap-2 justify-center">
-            <input
-              type="text"
-              value={currentGuess}
-              onChange={(e) => setCurrentGuess(e.target.value)}
-              maxLength={1}
-              className="w-12 h-12 text-center text-xl font-bold border-2 border-gray-300 rounded focus:border-blue-500 focus:outline-none"
-              placeholder="?"
-            />
-            <button
-              type="submit"
-              className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              Guess
-            </button>
+      {/* Q&A Format Display */}
+      <div className="mb-6 border-2 p-6">
+        {/* Question */}
+        <div className="mb-4">
+          <div className="text-lg font-semibold mb-2">📝 প্রশ্ন:</div>
+          <div className="border p-3 mb-3">
+            💡 Hint: Guess the word "bangladesh" letter by letter
           </div>
-        </form>
-      )}
+          <div className="text-2xl font-mono font-bold tracking-wider">
+            {displayWord()}
+          </div>
+        </div>
+
+        {/* Answer Section */}
+        {gameStatus === 'playing' && (
+          <div className="border-t-2 pt-4">
+            <div className="text-lg font-semibold mb-2">✍️ আপনার উত্তর:</div>
+            <form onSubmit={handleSubmit}>
+              <div className="flex gap-2 justify-center">
+                <input
+                  type="text"
+                  value={currentGuess}
+                  onChange={(e) => setCurrentGuess(e.target.value)}
+                  maxLength={1}
+                  className="answer-input"
+                  placeholder="অক্ষর লিখুন..."
+                />
+                <button
+                  type="submit"
+                  className="submit-button"
+                >
+                  Guess
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+
+        {/* Show correct answer when game ends */}
+        {(gameStatus === 'won' || gameStatus === 'lost') && (
+          <div className="border-t-2 pt-4 mt-4">
+            <div className="text-lg font-semibold mb-2">✅ সঠিক উত্তর:</div>
+            <div className="text-3xl font-bold">
+              {TARGET_WORD.split('').join(' ')}
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* Game Status */}
       {gameStatus === 'won' && (
         <div className="mb-6">
-          <p className="text-2xl font-bold text-green-600 mb-4">
+          <p className="text-2xl font-bold mb-4">
             🎉 আপনি জিতেছেন! 🎉
           </p>
           <button
             onClick={resetGame}
-            className="px-6 py-2 bg-green-500 text-white rounded hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-green-500"
+            className="reset-button"
           >
             আবার খেলুন
           </button>
@@ -116,15 +136,12 @@ export default function HangmanGame() {
 
       {gameStatus === 'lost' && (
         <div className="mb-6">
-          <p className="text-2xl font-bold text-red-600 mb-2">
+          <p className="text-2xl font-bold mb-2">
             😵 গেম শেষ! 😵
-          </p>
-          <p className="text-lg text-gray-700 mb-4">
-            সঠিক শব্দ: <span className="font-bold">{TARGET_WORD}</span>
           </p>
           <button
             onClick={resetGame}
-            className="px-6 py-2 bg-red-500 text-white rounded hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500"
+            className="reset-button"
           >
             আবার খেলুন
           </button>
@@ -133,8 +150,8 @@ export default function HangmanGame() {
 
       {/* Guessed Letters */}
       {guessedLetters.length > 0 && (
-        <div className="mt-6">
-          <p className="text-sm text-gray-600 mb-2">ব্যবহৃত অক্ষর:</p>
+        <div className="guessed-letters">
+          <p className="text-sm mb-2">ব্যবহৃত অক্ষর:</p>
           <p className="text-lg font-mono">
             {guessedLetters.join(', ')}
           </p>

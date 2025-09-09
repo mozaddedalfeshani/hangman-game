@@ -242,7 +242,7 @@ export default function WordBuilderGame() {
         <div className="text-center">
           <div className="mb-6">
             <h3 className="text-xl font-semibold mb-4">ভোকাবুলারি বৃদ্ধি করুন!</h3>
-            <div className="learning-info bg-green-50 p-4 rounded-lg mb-4">
+            <div className="learning-info border-2 p-4 mb-4">
               <h4 className="font-semibold mb-2">🎯 শেখার লক্ষ্য:</h4>
               <ul className="text-left space-y-1">
                 <li>• ইংরেজি শব্দভাণ্ডার বৃদ্ধি</li>
@@ -250,6 +250,28 @@ export default function WordBuilderGame() {
                 <li>• বিভিন্ন বিষয়ের শব্দ শেখা</li>
                 <li>• দ্রুত চিন্তাভাবনার দক্ষতা</li>
               </ul>
+            </div>
+            
+            {/* Sample Q&A Preview */}
+            <div className="border-2 p-4 mb-4">
+              <h4 className="font-semibold mb-3">📝 প্রশ্ন ও উত্তরের নমুনা:</h4>
+              <div className="space-y-3 text-left">
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: Hint - "A red or green fruit"</div>
+                  <div>শব্দ: A _ _ L E</div>
+                  <div>উত্তর: APPLE</div>
+                </div>
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: Hint - "A place where people live"</div>
+                  <div>শব্দ: H _ _ S E</div>
+                  <div>উত্তর: HOUSE</div>
+                </div>
+                <div className="border p-3">
+                  <div className="font-semibold">প্রশ্ন: Hint - "Man's best friend"</div>
+                  <div>শব্দ: D _ G</div>
+                  <div>উত্তর: DOG</div>
+                </div>
+              </div>
             </div>
           </div>
           <button onClick={startGame} className="start-button">
@@ -260,49 +282,55 @@ export default function WordBuilderGame() {
 
       {gameStatus === 'playing' && currentWord && (
         <div className="game-area">
-          <div className="word-display mb-6 p-6 bg-white rounded-xl shadow-lg">
+          <div className="word-display mb-6 p-6 border-2">
             <div className="text-center mb-4">
-              <div className="text-sm text-gray-600 mb-2">
+              <div className="text-sm mb-4">
                 Category: {currentWord.category} | Difficulty: {getLevelName(currentWord.difficulty)}
               </div>
-              <div className="text-4xl font-mono font-bold mb-4 tracking-wider text-gray-800">
-                {displayWord()}
-              </div>
               
-              {showHint && (
-                <div className="bg-yellow-50 p-3 rounded-lg mb-4">
-                  <div className="text-yellow-800">
+              {/* Question Format */}
+              <div className="mb-4 border-b-2 pb-4">
+                <div className="text-lg font-semibold mb-2">📝 প্রশ্ন:</div>
+                {showHint && (
+                  <div className="border p-3 mb-3">
                     💡 Hint: {currentWord.hint}
                   </div>
+                )}
+                <div className="text-4xl font-mono font-bold tracking-wider">
+                  {displayWord()}
                 </div>
-              )}
-              
-              <div className="flex justify-center gap-4 mb-4">
-                <input
-                  type="text"
-                  value={currentGuess}
-                  onChange={(e) => setCurrentGuess(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  maxLength={1}
-                  className="answer-input"
-                  placeholder="অক্ষর..."
-                  autoFocus
-                />
-                <button onClick={submitGuess} className="submit-button" disabled={!currentGuess}>
-                  Guess
-                </button>
               </div>
               
-              <div className="flex justify-center gap-2 mb-4">
-                <button 
-                  onClick={() => setShowHint(!showHint)} 
-                  className="hint-button"
-                >
-                  {showHint ? 'Hide Hint' : '💡 Show Hint'}
-                </button>
-                <button onClick={skipWord} className="skip-button">
-                  ⏭️ Skip
-                </button>
+              {/* Answer Section */}
+              <div className="mb-4">
+                <div className="text-lg font-semibold mb-2">✍️ আপনার উত্তর:</div>
+                <div className="flex justify-center gap-4 mb-4">
+                  <input
+                    type="text"
+                    value={currentGuess}
+                    onChange={(e) => setCurrentGuess(e.target.value)}
+                    onKeyPress={handleKeyPress}
+                    maxLength={1}
+                    className="answer-input"
+                    placeholder="অক্ষর লিখুন..."
+                    autoFocus
+                  />
+                  <button onClick={submitGuess} className="submit-button" disabled={!currentGuess}>
+                    Guess
+                  </button>
+                </div>
+                
+                <div className="flex justify-center gap-2 mb-4">
+                  <button 
+                    onClick={() => setShowHint(!showHint)} 
+                    className="hint-button"
+                  >
+                    {showHint ? 'Hide Hint' : '💡 Show Hint'}
+                  </button>
+                  <button onClick={skipWord} className="skip-button">
+                    ⏭️ Skip
+                  </button>
+                </div>
               </div>
             </div>
           </div>
